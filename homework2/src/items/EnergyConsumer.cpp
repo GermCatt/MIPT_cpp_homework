@@ -2,12 +2,15 @@
 
 #include <cmath>
 #include <format>
+#include <limits>
 
 #include "common/Errors.hpp"
 
 EnergyConsumer::EnergyConsumer(double energy)
-    : energy_(energy, 0.0, maxDailyEnergy_,
-              "Суточное потребление должно быть от 0 до 10000 кВт·ч.") {}
+    : energy_(
+          energy, 0.0, std::numeric_limits<double>::max(),
+          "Суточное потребление должно быть конечным неотрицательным числом.") {
+}
 
 double EnergyConsumer::GetEnergy() const { return energy_.Get(); }
 

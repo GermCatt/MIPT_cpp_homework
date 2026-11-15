@@ -52,7 +52,9 @@ void ConsoleOutput::Error(std::string_view message) {
   PrintRedLine("error: ", message);
 }
 
-void ConsoleOutput::Removed() { PrintRedLine("", "already removed"); }
+void ConsoleOutput::Removed() {
+  PrintRedLine("", "Объект больше не существует!");
+}
 
 void ConsoleOutput::Message(std::string_view message) {
   std::cout << message << '\n';

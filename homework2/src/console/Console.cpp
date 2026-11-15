@@ -222,22 +222,28 @@ void Console::ParseAdd(std::istringstream& iss) {
   else if (type == "helmet") {
     std::string size;
 
-    if (!(iss >> size) || !noExtraArgs()) {
-      throw InvalidArgumentError("Неверный формат команды.");
+    if (iss >> size) {
+      if (!noExtraArgs()) {
+        throw InvalidArgumentError("Неверный формат команды.");
+      }
+      commands_.Add<Helmet>(id, name, size);
+    } else {
+      commands_.Add<Helmet>(id, name);
     }
-
-    commands_.Add<Helmet>(id, name, size);
   }
 
   else if (type == "dock") {
     const double energy = ReadNumber<double>(iss);
     std::string district;
 
-    if (!(iss >> district) || !noExtraArgs()) {
-      throw InvalidArgumentError("Неверный формат команды.");
+    if (iss >> district) {
+      if (!noExtraArgs()) {
+        throw InvalidArgumentError("Неверный формат команды.");
+      }
+      commands_.Add<DocStation>(id, name, energy, district);
+    } else {
+      commands_.Add<DocStation>(id, name, energy);
     }
-
-    commands_.Add<DocStation>(id, name, energy, district);
   }
 
   else if (type == "elbowpads") {

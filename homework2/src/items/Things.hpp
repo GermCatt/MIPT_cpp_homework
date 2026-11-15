@@ -32,7 +32,8 @@ class Helmet : public Equipment {
 
    public:
     Size(const std::string& size) {
-      if (size != "S" && size != "M" && size != "L" && size != "XL") {
+      if (size != "Не указан" && size != "S" && size != "M" && size != "L" &&
+          size != "XL") {
         throw InvalidArgumentError("Размер шлема должен быть S, M, L или XL.");
       }
       size_ = size;
@@ -46,7 +47,7 @@ class Helmet : public Equipment {
 
  public:
   Helmet(const std::string& id, const std::string& name,
-         const std::string size);
+         const std::string size = "Не указан");
 
   std::string TypeName() const override;
 };
@@ -72,7 +73,7 @@ class DocStation : public Equipment, public EnergyConsumer {
 
  public:
   DocStation(const std::string& id, const std::string& name, double energy,
-             const std::string& district);
+             const std::string& district = "Не указан");
   double DailyEnergy() const override;
   std::string TypeName() const override;
 };
