@@ -53,7 +53,7 @@ void ConsoleOutput::Error(std::string_view message) {
 }
 
 void ConsoleOutput::Removed() {
-  PrintRedLine("", "Объект больше не существует!");
+  PrintRedLine("", "Выбранный объект удалён из парка (expired).");
 }
 
 void ConsoleOutput::Message(std::string_view message) {

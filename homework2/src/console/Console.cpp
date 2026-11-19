@@ -2,6 +2,7 @@
 
 #include <iostream>
 #include <string_view>
+#include <type_traits>
 #include <utility>
 
 #include "common/Errors.hpp"
@@ -53,6 +54,15 @@ T ReadNumber(std::istringstream& input) {
   T value;
   if (!(number >> value) || !number.eof()) {
     throw InvalidArgumentError("Неверный формат команды.");
+  }
+  if constexpr (std::is_floating_point_v<T>) {
+    if (value == 0) {
+      const auto mantissa =
+          std::string_view(token).substr(0, token.find_first_of("eE"));
+      if (mantissa.find_first_of("123456789") != std::string_view::npos) {
+        throw InvalidArgumentError("Число слишком мало по модулю.");
+      }
+    }
   }
   return value;
 }
