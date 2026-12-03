@@ -20,13 +20,17 @@ class PrinterGuard {
     if (flag_) {
       throw std::runtime_error("printer is busy");
     }
-    flag_ = true;
     std::cout << "acquired " << name_ << '\n';
+    flag_ = true;
   }
 
-  ~PrinterGuard() {
+  ~PrinterGuard() noexcept {
     flag_ = false;
-    std::cout << "released " << name_ << '\n';
+    try {
+      std::cout << "released " << name_ << '\n';
+    } catch (...) {
+      // Принтер уже свободен. Ошибка вывода не должна прерывать раскрутку стека.
+    }
   }
 
   PrinterGuard(const PrinterGuard&) = delete;

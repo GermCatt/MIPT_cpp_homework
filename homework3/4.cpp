@@ -1,7 +1,7 @@
 /*
 Я добавил две команды для удаления заявок по приоритету.
-sort_priority_higher x удаляет заявки с приоритетом больше x.
-sort_priority_less x удаляет заявки с приоритетом меньше x.
+keep_priority_at_most x удаляет заявки с приоритетом больше x.
+keep_priority_at_least x удаляет заявки с приоритетом меньше x.
 Если приоритет равен x, заявка остаётся в обоих случаях.
 */
 
@@ -104,12 +104,12 @@ int main() {
         CheckEnd(input);
         SortPriority(requests);
 
-      } else if (command == "sort_priority_higher") {
+      } else if (command == "keep_priority_at_most") {
         int x = ReadInt(input);
         CheckEnd(input);
         Filter(requests, [x](const Request& r) { return r.priority() <= x; });
 
-      } else if (command == "sort_priority_less") {
+      } else if (command == "keep_priority_at_least") {
         int x = ReadInt(input);
         CheckEnd(input);
         Filter(requests, [x](const Request& r) { return r.priority() >= x; });

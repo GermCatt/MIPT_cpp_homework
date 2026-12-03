@@ -153,15 +153,19 @@ int main() {
         if (journal.Empty()) {
           std::cout << "(empty)";
         }
-        for (const auto& i : journal.List()) {
-          std::cout << i << ' ';
+        const auto& records = journal.List();
+        for (std::size_t i = 0; i < records.size(); ++i) {
+          if (i > 0) std::cout << ' ';
+          std::cout << records[i];
         }
         std::cout << '\n';
       } else if (command == "info") {
         int id = ReadInt(input, "id");
         CheckEnd(input);
-        for (const auto& i : journal.Information(id)) {
-          std::cout << i.score() << ' ';
+        const auto records = journal.Information(id);
+        for (std::size_t i = 0; i < records.size(); ++i) {
+          if (i > 0) std::cout << ' ';
+          std::cout << records[i].score();
         }
         std::cout << '\n';
       } else if (command == "stop") {
